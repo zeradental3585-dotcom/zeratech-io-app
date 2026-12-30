@@ -149,6 +149,12 @@
       });
     });
 
+    document.querySelectorAll('a[data-pay]').forEach(function (el) {
+      el.addEventListener('click', function () {
+        track('payment_click', { plan: el.getAttribute('data-pay') });
+      });
+    });
+
     var pricing = document.querySelectorAll('[data-track="pricing"]');
     if (pricing.length && 'IntersectionObserver' in window) {
       var seen = false;
